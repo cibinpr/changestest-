@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cibin Paulraj Roselet - Resume</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .page {
+            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+            max-width: 900px;
+            margin: 0 auto 30px;
+            padding: 60px 70px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            min-height: 1400px;
+            border-radius: 20px;
+            animation: fadeInUp 0.8s ease-out;
+            display: none;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+        }
+        
+        .page.active {
+            display: block;
+        }
+
+        .navigation {
+            max-width: 900px;
+            margin: 0 auto 30px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            background: rgba(255,255,255,0.1);
+            backdrop-filter: blur(10px);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.4s ease;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 700;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-btn:hover::before {
+            left: 100%;
+        }
+
+        .nav-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .nav-btn.active {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            box-shadow: 0 10px 25px rgba(245, 87, 108, 0.4);
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 40px;
+            margin: -60px -70px 40px -70px;
+            border-radius: 20px 20px 0 0;
+            animation: slideInLeft 0.8s ease-out;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: shimmer 3s infinite;
+        }
+
+        h1 {
+            font-size: 48px;
+            color: white;
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .title {
+            font-size: 18px;
+            color: rgba(255,255,255,0.9);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 25px;
+            font-weight: 600;
+            position: relative;
+        }
+
+        .contact-info {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+            font-size: 15px;
+            color: white;
+            position: relative;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255,255,255,0.15);
+            padding: 8px 16px;
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .contact-info span:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            margin-bottom: 40px;
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+        
+        .section:nth-child(2) { animation-delay: 0.3s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.5s; }
+        .section:nth-child(5) { animation-delay: 0.6s; }
+
+        h2 {
+            font-size: 26px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 800;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .summary {
+            line-height: 1.8;
+            color: #444;
+            font-size: 15px;
+            text-align: justify;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .job {
+            margin-bottom: 35px;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+            border-left: 5px solid #667eea;
+        }
+
+        .job:hover {
+            transform: translateX(5px);
+            box-shadow: 0 8px 30px rgba(102, 126, 234, 0.2);
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 12px;
+        }
+
+        .job-title {
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .company {
+            font-size: 17px;
+            color: #f5576c;
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        .duration {
+            font-size: 14px;
+            color: #888;
+            font-weight: 600;
+            background: #f5f7fa;
+            padding: 6px 14px;
+            border-radius: 20px;
+        }
+
+        .job-description {
+            margin-top: 15px;
+        }
+
+        .job-description ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .job-description li {
+            padding-left: 25px;
+            margin-bottom: 12px;
+            position: relative;
+            line-height: 1.7;
+            color: #555;
+            font-size: 14px;
+        }
+
+        .job-description li:before {
+            content: "●";
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-size: 20px;
+            line-height: 1.3;
+        }
+
+        .education-item {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+            border-left: 4px solid #764ba2;
+            transition: all 0.3s ease;
+        }
+
+        .education-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 6px 20px rgba(118, 75, 162, 0.15);
+        }
+
+        .education-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .degree {
+            font-size: 17px;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .institution {
+            font-size: 14px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .year {
+            font-size: 14px;
+            color: white;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .skill-item {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 16px 22px;
+            border-radius: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            text-align: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .skill-item:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .page-number {
+            text-align: center;
+            margin-top: 50px;
+            color: #888;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+            .page {
+                box-shadow: none;
+                page-break-after: always;
+                margin: 0;
+                padding: 40px;
+                display: block !important;
+                border-radius: 0;
+            }
+            .page:last-child {
+                page-break-after: auto;
+            }
+            .navigation {
+                display: none;
+            }
+            .page::before {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <div class="navigation">
+        <button class="nav-btn active" onclick="showPage('home')">🏠 Home</button>
+        <button class="nav-btn" onclick="showPage('experience')">💼 Experience</button>
+        <button class="nav-btn" onclick="showPage('education')">🎓 Education & Skills</button>
+    </div>
+
+    <!-- Page 1 - Home -->
+    <div class="page active" id="home">
+        <div class="header">
+            <h1>CIBIN PAULRAJ ROSELET</h1>
+            <div class="title">IT Technical Support Specialist</div>
+            <div class="contact-info">
+                <span>📧 cibinrg09@gmail.com</span>
+                <span>📱 8489073889</span>
+                <span>📍 Marthandam, Kanniyakumari</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Professional Summary</h2>
+            <p class="summary">
+                Results-driven IT Technical Support Specialist with 6+ years of comprehensive experience in edge computing, system administration, and technical support. Demonstrated expertise in configuring and troubleshooting Edge devices, WITSML, OPCUA, and RabbitMQ to ensure seamless data transfer and operational efficiency. Proven track record of delivering 24/7 technical support for international projects across Oman, Iraq, Japan, Malaysia, and Norway. Strong proficiency in system monitoring, Active Directory management, Windows patching, and IT service desk operations with a commitment to minimizing downtime and maximizing system performance.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2>Career Highlights</h2>
+            <div class="job-description">
+                <ul>
+                    <li>Successfully delivered 24/7 technical support for critical international drilling operations in Oman, Iraq, Japan, Malaysia, and Norway</li>
+                    <li>Configured and managed complex Edge computing infrastructure for major oil and gas projects (INPEX, Petronas, Sekal)</li>
+                    <li>Maintained 99.9% uptime for Rig Cloud systems through proactive monitoring and rapid issue resolution</li>
+                    <li>Expertise in WITSML, OPCUA, and RabbitMQ for seamless data transfer in mission-critical environments</li>
+                    <li>Managed Active Directory infrastructure and provided international voice support for Mac OS and iPhone users</li>
+                    <li>Executed system administration tasks across Linux and Windows environments ensuring security compliance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="page-number">Page 1 of 3</div>
+    </div>
+
+    <!-- Page 2 - Experience -->
+    <div class="page" id="experience">
+        <div class="section">
+            <h2>Professional Experience</h2>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">DWA Edge Support Engineer / Application Support</div>
+                        <div class="company">ShellSquare</div>
+                    </div>
+                    <div class="duration">2023 - 2025</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Assisted cementers in configuring ICEM application and integrating with Edge devices for seamless data transfer to Rig Cloud infrastructure</li>
+                        <li>Installed and configured RabbitMQ on cementer laptops to facilitate efficient data communication and message queuing</li>
+                        <li>Provided continuous monitoring of Edge and Rig Cloud systems during cementing operations, proactively troubleshooting data transmission issues</li>
+                        <li>Coordinated with Rig Cloud team for rapid resolution of system issues, ensuring minimal operational disruption</li>
+                        <li>Supported Edge installation, upgrades, and configuration including OPCUA and WITSML Server Management</li>
+                        <li>Delivered 24/7 technical support for critical Oman and Iraq drilling operations, maintaining 99.9% uptime</li>
+                        <li><strong>Japan (INPEX Project):</strong> Configured complex data sources, mnemonics, and WITSML Well Logs for Hirai drilling operations</li>
+                        <li><strong>Malaysia (Petronas Project):</strong> Established data sources for Naga-4 and PVD-6 wells, including comprehensive mnemonic configuration and WITSML Well Log setup</li>
+                        <li>Assisted users in Edge data flow setup, performed unit conversions for synchronizer jobs, and monitored well data flow in PDS (WITSML)</li>
+                        <li><strong>RMMP:</strong> Onboarded available devices, configured locations, and maintained continuous monitoring of RMMP email alerts</li>
+                        <li><strong>Sekal-Norway Project:</strong> Provided 24/7 monitoring of heartbeat signals and Insite Bridge alerts, ensuring system reliability</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">IT Executive</div>
+                        <div class="company">Justdial Pvt. Ltd.</div>
+                    </div>
+                    <div class="duration">2021 - 2023</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Managed Linux system setup, optimization, and monitoring based on specific customer requirements</li>
+                        <li>Executed Windows patching, security updates, and desktop audits ensuring 100% compliance with security policies</li>
+                        <li>Facilitated conference room setups, Chromecast configurations, and FTP file transfers for seamless operations</li>
+                        <li>Managed shared folder mapping and Excel file permissions to enhance data security and access control</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">IT Service Desk Analyst</div>
+                        <div class="company">24/7.ai</div>
+                    </div>
+                    <div class="duration">2020 - 2021</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Provided remote technical support for client machines, including Mac OS and iPhone troubleshooting</li>
+                        <li>Managed JIRA ticketing system, efficiently addressing user requests and resolving IT issues within SLA timelines</li>
+                        <li>Maintained Active Directory infrastructure, creating and deleting user accounts and assigning appropriate permissions</li>
+                        <li>Assigned E3/F3 Microsoft licenses based on mirror ID requirements</li>
+                        <li>Assisted users with MFA registration and VPN password resets via Okta authentication platform</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-number">Page 2 of 3</div>
+    </div>
+
+    <!-- Page 3 - Education & Skills -->
+    <div class="page" id="education">
+        <div class="section">
+            <h2>Professional Experience (Continued)</h2>
+            
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">System Expert</div>
+                        <div class="company">Value Point Systems Pvt. Ltd.</div>
+                    </div>
+                    <div class="duration">2019 - 2020</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Documented and updated tickets with accurate and timely status records, maintaining 95% customer satisfaction</li>
+                        <li>Provided technical support to end users via phone, adhering to documented guidelines and best practices</li>
+                        <li>Troubleshot Windows PC and hardware issues, ensuring minimal downtime and rapid resolution</li>
+                        <li>Installed and configured software applications including antivirus, MS Office, and Acrobat Reader</li>
+                        <li>Maintained and troubleshot network and USB printers for seamless printing operations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="job">
+                <div class="job-header">
+                    <div>
+                        <div class="job-title">System Administrator</div>
+                        <div class="company">People Click Techno Solution</div>
+                    </div>
+                    <div class="duration">2018 - 2019</div>
+                </div>
+                <div class="job-description">
+                    <ul>
+                        <li>Assigned IP addresses and performed PC/laptop re-imaging for various equipment across the organization</li>
+                        <li>Configured and set up workstations and laptops in compliance with company policies and security standards</li>
+                        <li>Managed Windows patching and security updates to maintain system security and integrity</li>
+                        <li>Installed and configured Windows 7 and Windows 8.1 operating systems</li>
+                        <li>Maintained and troubleshot network-related issues to ensure seamless connectivity</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Education</h2>
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">Master of Science in Information Technology</div>
+                        <div class="institution">Anna University / Suncollege of Engineering</div>
+                    </div>
+                    <div class="year">2011 - 2016</div>
+                </div>
+            </div>
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">Higher Secondary Education</div>
+                        <div class="institution">C.S.I V.V.hr.sec.school, Irenipuram</div>
+                    </div>
+                    <div class="year">2011</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Professional Development</h2>
+            <div class="education-item">
+                <div class="education-header">
+                    <div>
+                        <div class="degree">AWS DevOps Certification Course</div>
+                        <div class="institution">Currently Pursuing</div>
+                    </div>
+                    <div class="year">2025 - Present</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-item">Edge Computing & WITSML</div>
+                <div class="skill-item">OPCUA Configuration</div>
+                <div class="skill-item">RabbitMQ Management</div>
+                <div class="skill-item">Active Directory Administration</div>
+                <div class="skill-item">Linux System Administration</div>
+                <div class="skill-item">Windows Server Management</div>
+                <div class="skill-item">System Monitoring & Alerts</div>
+                <div class="skill-item">Data Transfer Management</div>
+                <div class="skill-item">JIRA Ticketing Systems</div>
+                <div class="skill-item">Network Troubleshooting</div>
+                <div class="skill-item">Unit Conversion & Synchronization</div>
+                <div class="skill-item">24/7 Technical Support</div>
+                <div class="skill-item">AWS DevOps (In Progress)</div>
+                <div class="skill-item">Cloud Infrastructure</div>
+            </div>
+        </div>
+
+        <div class="page-number">Page 3 of 3</div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            
+            document.getElementById(pageId).classList.add('active');
+            event.target.classList.add('active');
+            
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
